@@ -151,7 +151,7 @@ section{padding:110px 0;position:relative}
   box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
 .phone .thumb{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .phone:hover .thumb{transform:scale(1.05)}
-.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone video,.phone .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .phone .ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:14px;
   background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 22%,transparent 60%,rgba(0,0,0,.75) 100%)}
 .phone .plat{align-self:flex-start;font-size:11px;font-weight:600;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);padding:4px 9px;border-radius:7px}
@@ -519,7 +519,7 @@ footer{padding:60px 0 50px}
    - thumb: path to an image (optional). Leave "" to use the gradient placeholder.
    ========================================================= */
 const SHORTS = [
-  { title:"Pollution podcast hook", note:"60s pre-intro",       tag:"podcast", plat:"Shorts",    len:"0:60", video:"", thumb:"" },
+  { title:"Maximize Style", note:"Short-form edit", tag:"ad", plat:"Shorts", len:"", video:"https://youtube.com/shorts/hkUIAnCIUsA", thumb:"" },
   { title:"Vijay Mallya hook",       note:"45s pre-intro",       tag:"podcast", plat:"Shorts",    len:"0:45", video:"", thumb:"" },
   { title:"Fevicol ad edit",         note:"Spec ad",             tag:"ad",      plat:"Reel",      len:"0:30", video:"", thumb:"" },
   { title:"AI edit reel",            note:"Made with Google Flow",tag:"motion", plat:"Reel",      len:"0:20", video:"", thumb:"" },
@@ -546,8 +546,13 @@ const playSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><pa
 const isYT = u => /youtu\.?be/.test(u);
 const ytId = u => (u.match(/(?:v=|be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 
-function thumbHTML(item,i){
+function thumbHTML(item,i,vertical){
   if(item.thumb) return `<div class="thumb"><img src="${item.thumb}" alt=""></div>`;
+  if(item.video && isYT(item.video)){
+    const id=ytId(item.video);
+    const first=vertical?`https://i.ytimg.com/vi/${id}/oardefault.jpg`:`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    return `<div class="thumb"><img src="${first}" alt="" onerror="this.onerror=function(){this.style.display='none'};this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"></div>`;
+  }
   if(item.video && !isYT(item.video)) return `<div class="thumb"><video src="${item.video}#t=0.5" muted playsinline preload="metadata"></video></div>`;
   return `<div class="thumb ${PH[i%PH.length]}"><div class="waves"></div></div>`;
 }
@@ -559,7 +564,7 @@ SHORTS.forEach((s,i)=>{
   el.className='reel'; el.dataset.tag=s.tag; el.style.setProperty('--i',i); el.style.setProperty('--rot',(i%2?3:-3)+'deg');
   el.innerHTML = `
     <div class="phone" data-v="${s.video}" data-vertical="1">
-      ${thumbHTML(s,i)}
+      ${thumbHTML(s,i,true)}
       <div class="ui"><span class="plat">${s.plat}</span><div class="cap">${s.title}<small>${s.note}</small></div></div>
       <div class="play${s.video?'':' wait'}"><b>${playSVG}</b>${s.video?'':'<span class="soon"><i></i>Coming soon</span>'}</div>
       <div class="bar"></div>
