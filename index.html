@@ -546,12 +546,17 @@ const playSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><pa
 const isYT = u => /youtu\.?be/.test(u);
 const ytId = u => (u.match(/(?:v=|be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 
+
+/* YouTube cover images: skip YouTube's grey 120x90 "no image" placeholder */
+function ytNext(img){const a=(img.dataset.alts||'').split('|').filter(Boolean);if(!a.length){img.style.display='none';return}img.dataset.alts=a.slice(1).join('|');img.src=a[0]}
+function ytCheck(img){if(img.naturalWidth<=120)ytNext(img)}
+
 function thumbHTML(item,i,vertical){
   if(item.thumb) return `<div class="thumb"><img src="${item.thumb}" alt=""></div>`;
   if(item.video && isYT(item.video)){
     const id=ytId(item.video);
-    const first=vertical?`https://i.ytimg.com/vi/${id}/oardefault.jpg`:`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-    return `<div class="thumb"><img src="${first}" alt="" onerror="this.onerror=function(){this.style.display='none'};this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"></div>`;
+    const alts=(vertical?['hq2','hqdefault','sddefault']:['maxresdefault','sddefault','hqdefault','hq2']).map(n=>`https://i.ytimg.com/vi/${id}/${n}.jpg`);
+    return `<div class="thumb"><img src="${alts[0]}" data-alts="${alts.slice(1).join('|')}" alt="" onload="ytCheck(this)" onerror="ytNext(this)"></div>`;
   }
   if(item.video && !isYT(item.video)) return `<div class="thumb"><video src="${item.video}#t=0.5" muted playsinline preload="metadata"></video></div>`;
   return `<div class="thumb ${PH[i%PH.length]}"><div class="waves"></div></div>`;
