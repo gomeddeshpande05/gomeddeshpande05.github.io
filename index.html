@@ -120,6 +120,12 @@ section{padding:110px 0;position:relative}
 .play b{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:.3s}
 .media:hover .play b{transform:scale(1.1);background:rgba(255,255,255,.2)}
 .play svg{margin-left:3px}
+.soon{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#fff;
+  background:rgba(10,10,12,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:100px}
+.soon i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:blink 1.6s infinite}
+.play .soon{margin-top:12px}
+.play.wait{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.play.wait b{opacity:.45}
 .dur{position:absolute;right:12px;bottom:12px;z-index:2;font-size:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:4px 9px;border-radius:8px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
 .stats small{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
@@ -175,7 +181,7 @@ section{padding:110px 0;position:relative}
 .ps .cap b{font-weight:500;font-size:15px}
 .ps .cap small{font-size:12px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:100px;white-space:nowrap}
 .ps .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
-.ps .empty span{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ps .empty>span{display:flex;flex-direction:column;align-items:center;gap:10px}
 .lb .frame.img{width:auto;height:auto;max-width:92vw;max-height:86vh;aspect-ratio:auto;padding:0;background:transparent}
 .lb .frame.img img{max-width:92vw;max-height:86vh;object-fit:contain}
 
@@ -555,7 +561,7 @@ SHORTS.forEach((s,i)=>{
     <div class="phone" data-v="${s.video}" data-vertical="1">
       ${thumbHTML(s,i)}
       <div class="ui"><span class="plat">${s.plat}</span><div class="cap">${s.title}<small>${s.note}</small></div></div>
-      <div class="play"><b>${playSVG}</b></div>
+      <div class="play${s.video?'':' wait'}"><b>${playSVG}</b>${s.video?'':'<span class="soon"><i></i>Coming soon</span>'}</div>
       <div class="bar"></div>
     </div>
     <div class="reel-meta"><b>${String(i+1).padStart(2,'0')}</b><span>${s.len}</span></div>`;
@@ -590,12 +596,12 @@ LONGS.forEach((l,i)=>{
       <p>${l.desc}</p>
       <div class="tags">${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
       <div class="spacer"></div>
-      <a class="btn btn-ghost watch">Watch edit</a>
+      <a class="btn btn-ghost watch">${l.video?'Watch edit':'Coming soon'}</a>
     </div>
     <div>
       <div class="media" data-v="${l.video}">
         ${thumbHTML(l,i+2)}
-        <div class="play"><b>${playSVG}</b></div>
+        <div class="play${l.video?'':' wait'}"><b>${playSVG}</b>${l.video?'':'<span class="soon"><i></i>Coming soon</span>'}</div>
         ${l.len?`<span class="dur">${l.len}</span>`:''}
       </div>
       <div class="stats">
@@ -660,7 +666,7 @@ PSDS.forEach((d,i)=>{
   el.dataset.img=d.image;
   el.innerHTML=(d.image
     ?`<div class="art"><img src="${d.image}" alt="${d.title}"></div>`
-    :`<div class="art ${PH[(i+3)%PH.length]}"><div class="waves"></div></div><div class="empty"><span>${imgIcon}Add design</span></div>`)
+    :`<div class="art ${PH[(i+3)%PH.length]}"><div class="waves"></div></div><div class="empty"><span>${imgIcon}<span class="soon"><i></i>Coming soon</span></span></div>`)
     +`<div class="cap"><b>${d.title}</b><small>${d.type}</small></div>`;
   el.addEventListener('click',()=>{
     frame.className='frame'+(d.image?' img':'');
