@@ -165,21 +165,22 @@ section{padding:110px 0;position:relative}
 
 /* ---------- photoshop works ---------- */
 #designs{padding-top:150px}
-.ps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(170px,26vw,330px);gap:18px;grid-auto-flow:dense}
+.ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .ps{border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line);background:#111;cursor:pointer;
   opacity:0;transform:translateY(70px) scale(.94);filter:blur(8px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .8s,border-color .3s}
 .ps.up{transform:translateY(-70px) scale(.94)}
 .ps.in{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0) * 90ms)}
 .ps:hover{border-color:var(--line-2)}
-.ps.tall{grid-row:span 2}
-.ps.wide{grid-column:span 2}
+.ps{aspect-ratio:16/9}
+.ps.tall{aspect-ratio:4/5}
+.ps.ps-sq{aspect-ratio:1/1}
 .ps .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .ps:hover .art{transform:scale(1.05)}
 .ps .art img{width:100%;height:100%;object-fit:cover}
 .ps .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.7))}
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
 .ps .cap b{font-weight:500;font-size:15px}
-.ps .cap small{font-size:12px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:100px;white-space:nowrap}
+.ps .cap small{font-size:12px;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);padding:3px 9px;border-radius:100px;white-space:nowrap}
 .ps .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
 .ps .empty>span{display:flex;flex-direction:column;align-items:center;gap:10px}
 .lb .frame.img{width:auto;height:auto;max-width:92vw;max-height:86vh;aspect-ratio:auto;padding:0;background:transparent}
@@ -283,8 +284,7 @@ footer{padding:60px 0 50px}
   .pframe .pic{min-height:0;aspect-ratio:4/5}
   .sf-shell{padding:22px 0 22px 22px}
   .row .subs{gap:14px}
-  .ps-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,42vw,300px)}
-  .ps.wide{grid-column:span 2}
+  .ps-grid{grid-template-columns:1fr;gap:14px}
   #designs{padding-top:110px}
 }
 </style>
@@ -380,7 +380,7 @@ footer{padding:60px 0 50px}
     <div class="head-row">
       <div>
         <div class="label rv">Photoshop Works</div>
-        <p class="lead rv">Thumbnails, posters and social designs made in Photoshop.</p>
+        <p class="lead rv">Posters, ad creatives and thumbnails designed in Photoshop.</p>
       </div>
       <span class="count rv" id="psCount">04 designs</span>
     </div>
@@ -509,10 +509,10 @@ const LONGS = [
 /* Photoshop works — image: path to a .jpg/.png (e.g. "designs/thumb1.jpg")
    size: "sq" (square), "tall" (poster, 2 rows high) or "wide" (thumbnail, 2 columns wide) */
 const PSDS = [
-  { title:"YouTube thumbnail", type:"Thumbnail", size:"wide", image:"" },
-  { title:"Event poster",      type:"Poster",    size:"tall", image:"" },
-  { title:"Instagram post",    type:"Social",    size:"sq",   image:"" },
-  { title:"Podcast cover",     type:"Cover",     size:"sq",   image:"" },
+  { title:"Maggi product poster",  type:"Ad creative",  size:"wide", image:"designs/maggi-poster.jpg" },
+  { title:"Aldo Gucci quote",      type:"Quote design", size:"wide", image:"designs/aldo-gucci-quote.jpg" },
+  { title:"YouTube thumbnail",     type:"Thumbnail",    size:"wide", image:"" },
+  { title:"Social banner",         type:"Banner",       size:"wide", image:"" },
 ];
 /* ========================================================= */
 
