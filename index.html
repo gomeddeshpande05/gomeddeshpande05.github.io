@@ -163,29 +163,6 @@ section{padding:110px 0;position:relative}
 .reel-meta b{color:var(--text);font-weight:500}
 
 
-/* ---------- photoshop works ---------- */
-#designs{padding-top:150px}
-.ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.ps{border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line);background:#111;cursor:pointer;
-  opacity:0;transform:translateY(70px) scale(.94);filter:blur(8px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .8s,border-color .3s}
-.ps.up{transform:translateY(-70px) scale(.94)}
-.ps.in{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0) * 90ms)}
-.ps:hover{border-color:var(--line-2)}
-.ps{aspect-ratio:16/9}
-.ps.tall{aspect-ratio:4/5}
-.ps.ps-sq{aspect-ratio:1/1}
-.ps .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.ps:hover .art{transform:scale(1.05)}
-.ps .art img{width:100%;height:100%;object-fit:cover}
-.ps .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
-.ps .cap b{font-weight:500;font-size:15px}
-.ps .cap small{font-size:12px;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);padding:3px 9px;border-radius:100px;white-space:nowrap}
-.ps .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
-.ps .empty>span{display:flex;flex-direction:column;align-items:center;gap:10px}
-.lb .frame.img{width:auto;height:auto;max-width:92vw;max-height:86vh;aspect-ratio:auto;padding:0;background:transparent}
-.lb .frame.img img{max-width:92vw;max-height:86vh;object-fit:contain}
-
 /* ---------- what i do ---------- */
 .rows{margin-top:46px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;transition:padding .3s}
@@ -284,8 +261,6 @@ footer{padding:60px 0 50px}
   .pframe .pic{min-height:0;aspect-ratio:4/5}
   .sf-shell{padding:22px 0 22px 22px}
   .row .subs{gap:14px}
-  .ps-grid{grid-template-columns:1fr;gap:14px}
-  #designs{padding-top:110px}
 }
 </style>
 </head>
@@ -301,7 +276,6 @@ footer{padding:60px 0 50px}
     <div class="links" id="links">
       <a href="#short">Short Form</a>
       <a href="#long">Long Form</a>
-      <a href="#designs">Designs</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
@@ -373,20 +347,6 @@ footer{padding:60px 0 50px}
   </div>
 </section>
 
-
-<!-- ============ PHOTOSHOP WORKS ============ -->
-<section id="designs">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <div class="label rv">Photoshop Works</div>
-        <p class="lead rv">Posters, ad creatives and thumbnails designed in Photoshop.</p>
-      </div>
-      <span class="count rv" id="psCount">04 designs</span>
-    </div>
-    <div class="ps-grid" id="psGrid"><!-- built from PSDS below --></div>
-  </div>
-</section>
 
 <!-- ============ WHAT I DO ============ -->
 <section id="services">
@@ -506,14 +466,6 @@ const LONGS = [
   { title:"How India's Education System Got Its Shape", desc:"A presenter-led explainer: A-roll paced for clarity, with b-roll and on-screen text carrying the history.", tags:["Explainer","YouTube","A-roll"], s1:["Format","16:9"], s2:["Style","Explainer"], len:"", video:"", thumb:"" },
 ];
 
-/* Photoshop works — image: path to a .jpg/.png (e.g. "designs/thumb1.jpg")
-   size: "sq" (square), "tall" (poster, 2 rows high) or "wide" (thumbnail, 2 columns wide) */
-const PSDS = [
-  { title:"Maggi product poster",  type:"Ad creative",  size:"wide", image:"designs/maggi-poster.jpg" },
-  { title:"Aldo Gucci quote",      type:"Quote design", size:"wide", image:"designs/aldo-gucci-quote.jpg" },
-  { title:"Tata Group timeline",   type:"Infographic",  size:"wide", image:"designs/tata-timeline.jpg" },
-  { title:"Social banner",         type:"Banner",       size:"wide", image:"" },
-];
 /* ========================================================= */
 
 const PH = ["ph1","ph2","ph3","ph4","ph5","ph6"];
@@ -641,27 +593,6 @@ lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
 
 
-/* photoshop works */
-const psGrid=document.getElementById('psGrid');
-const imgIcon='<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="20" height="18" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m3 19 6-6 5 5 3-3 6 6"/></svg>';
-PSDS.forEach((d,i)=>{
-  const el=document.createElement('div');
-  el.className='ps '+(d.size==='tall'?'tall':d.size==='wide'?'wide':'ps-sq');
-  el.style.setProperty('--i',i%3);
-  el.dataset.img=d.image;
-  el.innerHTML=(d.image
-    ?`<div class="art"><img src="${d.image}" alt="${d.title}"></div>`
-    :`<div class="art ${PH[(i+3)%PH.length]}"><div class="waves"></div></div><div class="empty"><span>${imgIcon}<span class="soon"><i></i>Coming soon</span></span></div>`)
-    +`<div class="cap"><b>${d.title}</b><small>${d.type}</small></div>`;
-  el.addEventListener('click',()=>{
-    frame.className='frame'+(d.image?' img':'');
-    frame.innerHTML=d.image?`<img src="${d.image}" alt="${d.title}">`:'<p>Design coming soon.<br><small>Add an image path in the PSDS list in the code.</small></p>';
-    lb.classList.add('on');document.body.style.overflow='hidden';
-  });
-  psGrid.appendChild(el);
-});
-document.getElementById('psCount').textContent=String(PSDS.length).padStart(2,'0')+' designs';
-
 /* marquee loop */
 const track=document.getElementById('track'); track.innerHTML+=track.innerHTML;
 
@@ -682,7 +613,7 @@ const anIO=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){el.classList.add('in')}
   else{el.classList.remove('in');el.classList.toggle('up',e.boundingClientRect.top<0)}
 }),{threshold:.18});
-document.querySelectorAll('.reel,.ps').forEach(el=>anIO.observe(el));
+document.querySelectorAll('.reel').forEach(el=>anIO.observe(el));
 
 /* timeline step highlight */
 const stepIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.8});
